@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Promo — Footwear</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    body { font-family: 'Inter', sans-serif; }
+
+    .shoe-item { transition: all 0.25s ease; }
+    .shoe-item.selected { outline: 3px solid #10b981; box-shadow: 0 0 0 6px rgba(16,185,129,0.15); }
+
+    .overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.45); z-index: 50; }
+    .overlay.show { display: flex; }
+
+    .modal { background: #fff; border-radius: 1rem; width: 92%; max-width: 640px; padding: 1.25rem; box-shadow: 0 20px 40px rgba(0,0,0,.18); transform: translateY(8px); opacity: 0; transition: .22s ease; }
+    .overlay.show .modal { transform: translateY(0); opacity: 1; }
+
+    .stars { letter-spacing: 1px; }
+    .stars .filled { color: #fbbf24; }
+    .stars .empty { color: #d1d5db; }
+
+    .shoe-item:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+
+    /* Green check overlay */
+    .check-overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.5); z-index: 60; }
+    .check-overlay.show { display: flex; }
+    .checkmark { width: 112px; height: 112px; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <header class="bg-white shadow-sm px-6 py-4">
+    <h1 class="text-2xl font-bold text-gray-900 text-center">Promotion for Product</h1>
+  </header>
+
+  <main class="px-4 py-6 max-w-md mx-auto">
+    <div class="grid grid-cols-2 gap-3 mb-8" id="grid">
+      <!-- 1: Balenciaga 6XL -->
+      <button type="button" class="shoe-item bg-white rounded-xl p-3 shadow-sm border border-gray-100 text-left focus:outline-none focus:ring-2 focus:ring-emerald-400" aria-pressed="false"
+        data-rating="4.8" data-img="https://balenciaga.dam.kering.com/asset/08334c89-f3be-4493-a6ad-8923d33be969/Square_thumbnail/Thumbnail_Men-Shoes_6XL.jpg">
+        <div class="text-center">
+          <div class="w-full h-28 mb-3 flex items-center justify-center bg-gray-50 rounded-lg overflow-hidden">
+            <img loading="lazy" src="https://balenciaga.dam.kering.com/asset/08334c89-f3be-4493-a6ad-8923d33be969/Square_thumbnail/Thumbnail_Men-Shoes_6XL.jpg" alt="Footwear image 1" class="w-full h-full object-cover" onerror="this.dataset.error='1'; this.src='https://images.unsplash.com/photo-1519744346363-63a6f4f3f2ad?w=300&h=220&fit=crop&crop=center';" />
+          </div>
+          <div class="flex items-center justify-center" aria-label="Rating 4.8 out of 5">
+            <div class="stars text-xs"><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="empty">★</span></div>
+            <span class="ml-1 text-xs text-gray-600">4.8</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- 2: Maison Margiela -->
+      <button type="button" class="shoe-item bg-white rounded-xl p-3 shadow-sm border border-gray-100 text-left focus:outline-none focus:ring-2 focus:ring-emerald-400" aria-pressed="false"
+        data-rating="4.6" data-img="https://www.mariodannashop.it/sync/foto/P25---maison%20margiela---S57WS0236P1895101.JPG">
+        <div class="text-center">
+          <div class="w-full h-28 mb-3 flex items-center justify-center bg-gray-50 rounded-lg overflow-hidden">
+            <img loading="lazy" src="https://www.mariodannashop.it/sync/foto/P25---maison%20margiela---S57WS0236P1895101.JPG" alt="Footwear image 2" class="w-full h-full object-cover" onerror="this.dataset.error='1'; this.src='https://images.unsplash.com/photo-1539185441755-769473a23570?w=300&h=220&fit=crop&crop=center';" />
+          </div>
+          <div class="flex items-center justify-center" aria-label="Rating 4.6 out of 5">
+            <div class="stars text-xs"><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="empty">★</span></div>
+            <span class="ml-1 text-xs text-gray-600">4.6</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- 3: FX7528 -->
+      <button type="button" class="shoe-item bg-white rounded-xl p-3 shadow-sm border border-gray-100 text-left focus:outline-none focus:ring-2 focus:ring-emerald-400" aria-pressed="false"
+        data-rating="4.5" data-img="https://www.thenextsole.com/storage/images/FX7528.png">
+        <div class="text-center">
+          <div class="w-full h-28 mb-3 flex items-center justify-center bg-gray-50 rounded-lg overflow-hidden">
+            <img loading="lazy" src="https://www.thenextsole.com/storage/images/FX7528.png" alt="Footwear image 3" class="w-full h-full object-cover" onerror="this.dataset.error='1'; this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=220&fit=crop&crop=center';" />
+          </div>
+          <div class="flex items-center justify-center" aria-label="Rating 4.5 out of 5">
+            <div class="stars text-xs"><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="empty">★</span></div>
+            <span class="ml-1 text-xs text-gray-600">4.5</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- 4: Running-Point -->
+      <button type="button" class="shoe-item bg-white rounded-xl p-3 shadow-sm border border-gray-100 text-left focus:outline-none focus:ring-2 focus:ring-emerald-400" aria-pressed="false"
+        data-rating="4.4" data-img="https://www.running-point.co.uk/dw/image/v2/BBDP_PRD/on/demandware.static/-/Sites-master-catalog/default/dw68d17b4d/images/004/152/15852000_0_1.jpg">
+        <div class="text-center">
+          <div class="w-full h-28 mb-3 flex items-center justify-center bg-gray-50 rounded-lg overflow-hidden">
+            <img loading="lazy" src="https://www.running-point.co.uk/dw/image/v2/BBDP_PRD/on/demandware.static/-/Sites-master-catalog/default/dw68d17b4d/images/004/152/15852000_0_1.jpg" alt="Footwear image 4" class="w-full h-full object-cover" onerror="this.dataset.error='1'; this.src='https://images.unsplash.com/photo-1543508282-6319a3e2621f?w=300&h=220&fit=crop&crop=center';" />
+          </div>
+          <div class="flex items-center justify-center" aria-label="Rating 4.4 out of 5">
+            <div class="stars text-xs"><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="empty">★</span></div>
+            <span class="ml-1 text-xs text-gray-600">4.4</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- 5: Hartt Beaverbrook -->
+      <button type="button" class="shoe-item bg-white rounded-xl p-3 shadow-sm border border-gray-100 text-left focus:outline-none focus:ring-2 focus:ring-emerald-400" aria-pressed="false"
+        data-rating="4.3" data-img="https://hartt.ca/cdn/shop/products/Hartt_Beaverbrook-Black.jpg">
+        <div class="text-center">
+          <div class="w-full h-28 mb-3 flex items-center justify-center bg-gray-50 rounded-lg overflow-hidden">
+            <img loading="lazy" src="https://hartt.ca/cdn/shop/products/Hartt_Beaverbrook-Black.jpg" alt="Footwear image 5" class="w-full h-full object-cover" onerror="this.dataset.error='1'; this.src='https://images.unsplash.com/photo-1614252369475-531eba7cf8aa?w=300&h=220&fit=crop&crop=center';" />
+          </div>
+          <div class="flex items-center justify-center" aria-label="Rating 4.3 out of 5">
+            <div class="stars text-xs"><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="empty">★</span></div>
+            <span class="ml-1 text-xs text-gray-600">4.3</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- 6: REPLACED per request -->
+      <button type="button" class="shoe-item bg-white rounded-xl p-3 shadow-sm border border-gray-100 text-left focus:outline-none focus:ring-2 focus:ring-emerald-400" aria-pressed="false"
+        data-rating="4.2" data-img="https://images.ctfassets.net/hnk2vsx53n6l/5gQFPhTHzkWcBDvXNJ7fMv/c5f138f32c3b07e26b923b67ddca416b/bb5fdeb9242e63a81a847c2e9fb3e8557f684488.png">
+        <div class="text-center">
+          <div class="w-full h-28 mb-3 flex items-center justify-center bg-gray-50 rounded-lg overflow-hidden">
+            <img loading="lazy" src="https://images.ctfassets.net/hnk2vsx53n6l/5gQFPhTHzkWcBDvXNJ7fMv/c5f138f32c3b07e26b923b67ddca416b/bb5fdeb9242e63a81a847c2e9fb3e8557f684488.png" alt="Footwear image 6" class="w-full h-full object-cover" onerror="this.dataset.error='1'; this.src='https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=300&h=220&fit=crop&crop=center';" />
+          </div>
+          <div class="flex items-center justify-center" aria-label="Rating 4.2 out of 5">
+            <div class="stars text-xs"><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="empty">★</span></div>
+            <span class="ml-1 text-xs text-gray-600">4.2</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- 7: REPLACED per request -->
+      <button type="button" class="shoe-item bg-white rounded-xl p-3 shadow-sm border border-gray-100 text-left focus:outline-none focus:ring-2 focus:ring-emerald-400" aria-pressed="false"
+        data-rating="4.5" data-img="https://images.ctfassets.net/hnk2vsx53n6l/7hGyQoXBsdKIm3e3fbiqAh/cb89183bf04932c0425c1a780dc35190/243daf0c00d1bf86603e7c18874dcbb7e0777a04.png">
+        <div class="text-center">
+          <div class="w-full h-28 mb-3 flex items-center justify-center bg-gray-50 rounded-lg overflow-hidden">
+            <img loading="lazy" src="https://images.ctfassets.net/hnk2vsx53n6l/7hGyQoXBsdKIm3e3fbiqAh/cb89183bf04932c0425c1a780dc35190/243daf0c00d1bf86603e7c18874dcbb7e0777a04.png" alt="Footwear image 7" class="w-full h-full object-cover" onerror="this.dataset.error='1'; this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=220&fit=crop&crop=center';" />
+          </div>
+          <div class="flex items-center justify-center" aria-label="Rating 4.5 out of 5">
+            <div class="stars text-xs"><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="empty">★</span></div>
+            <span class="ml-1 text-xs text-gray-600">4.5</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- 8: REPLACED per request -->
+      <button type="button" class="shoe-item bg-white rounded-xl p-3 shadow-sm border border-gray-100 text-left focus:outline-none focus:ring-2 focus:ring-emerald-400" aria-pressed="false"
+        data-rating="4.4" data-img="https://www.aldoshoes.co.za/wp-content/uploads/stessy30_black_001-001-043_main_sq_nt_4800x4800-2-600x600.jpg">
+        <div class="text-center">
+          <div class="w-full h-28 mb-3 flex items-center justify-center bg-gray-50 rounded-lg overflow-hidden">
+            <img loading="lazy" src="https://www.aldoshoes.co.za/wp-content/uploads/stessy30_black_001-001-043_main_sq_nt_4800x4800-2-600x600.jpg" alt="Footwear image 8" class="w-full h-full object-cover" onerror="this.dataset.error='1'; this.src='https://images.unsplash.com/photo-1543508282-6319a3e2621f?w=300&h=220&fit=crop&crop=center';" />
+          </div>
+          <div class="flex items-center justify-center" aria-label="Rating 4.4 out of 5">
+            <div class="stars text-xs"><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="empty">★</span></div>
+            <span class="ml-1 text-xs text-gray-600">4.4</span>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="text-center">
+      <button id="okBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 px-8 rounded-xl shadow-lg transition-all duration-300 hover:scale-105 active:scale-95">
+        OK
+      </button>
+    </div>
+  </main>
+
+  <!-- Review selected modal (no names/descriptions) -->
+  <div id="reviewOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="modal">
+      <h3 id="reviewTitle" class="text-lg font-semibold text-gray-900">Selected products</h3>
+      <div id="selectedList" class="mt-3 space-y-3 max-h-[50vh] overflow-auto pr-1"><!-- Filled dynamically --></div>
+      <div class="mt-4 flex items-center justify-end gap-2">
+        <button id="reviewCloseBtn" class="px-3 py-2 rounded-lg border border-gray-200 hover:bg-gray-50 text-gray-700 text-sm">Close</button>
+        <button id="finalInsightsBtn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm">Get insights</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Green check fullscreen overlay -->
+  <div id="checkOverlay" class="check-overlay" aria-hidden="true">
+    <svg class="checkmark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="45" fill="#10b981" stroke="#059669" stroke-width="2"/>
+      <path d="M30 50 L45 65 L70 35" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const okBtn = document.getElementById('okBtn');
+
+    const reviewOverlay = document.getElementById('reviewOverlay');
+    const selectedList = document.getElementById('selectedList');
+    const reviewCloseBtn = document.getElementById('reviewCloseBtn');
+    const finalInsightsBtn = document.getElementById('finalInsightsBtn');
+
+    const checkOverlay = document.getElementById('checkOverlay');
+
+    // Toggle multi-select
+    grid.addEventListener('click', (e) => {
+      const card = e.target.closest('.shoe-item');
+      if (!card) return;
+      toggleCard(card);
+    });
+
+    grid.addEventListener('keydown', (e) => {
+      const card = e.target.closest('.shoe-item');
+      if (!card) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCard(card);
+      }
+    });
+
+    function toggleCard(card) {
+      const isSelected = card.classList.toggle('selected');
+      card.setAttribute('aria-pressed', String(isSelected));
+    }
+
+    // OK -> open review modal with selected items (images + rating only)
+    okBtn.addEventListener('click', () => {
+      const selected = Array.from(document.querySelectorAll('.shoe-item.selected'));
+      if (!selected.length) {
+        alert('Please select at least one product.');
+        return;
+      }
+
+      selectedList.innerHTML = selected.map((el, idx) => {
+        const rating = el.dataset.rating;
+        const img = el.dataset.img;
+        const failed = el.querySelector('img')?.dataset.error === '1';
+        return `
+          <div class="flex items-center gap-3 p-2 rounded-lg border border-gray-100 ${failed ? 'bg-red-50' : ''}">
+            <img src="${img}" alt="Selected footwear ${idx + 1}" class="w-16 h-16 rounded-lg object-cover bg-gray-100" />
+            <div class="flex-1">
+              <p class="text-xs text-gray-500">Rating: ${rating} ⭐</p>
+              ${failed ? '<p class="text-[11px] text-red-600 mt-0.5">Image failed to load — send another link for this block.</p>' : ''}
+            </div>
+          </div>`;
+      }).join('');
+
+      reviewOverlay.classList.add('show');
+    });
+
+    // Close review modal
+    reviewCloseBtn.addEventListener('click', () => reviewOverlay.classList.remove('show'));
+    reviewOverlay.addEventListener('click', (e) => { if (e.target === reviewOverlay) reviewOverlay.classList.remove('show'); });
+
+    // Final insights -> show green check (KEEP MODAL OPEN)
+    finalInsightsBtn.addEventListener('click', () => {
+      checkOverlay.classList.add('show');
+      setTimeout(() => { checkOverlay.classList.remove('show'); }, 1500);
+    });
+  </script>
+</body>
+</html>
